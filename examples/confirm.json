@@ -1,0 +1,16 @@
+{
+  "command": "confirm_batch",
+  "payload": {
+    "minute": 540,
+    "batches": [
+      {
+        "batch": "BATCH-1",
+        "sheets": [
+          {"ticket": "PRF-21", "id": "VN-101", "language": "zh", "duplex": true, "pages": 30, "deadline": 675},
+          {"ticket": "PRF-22", "id": "VN-301", "language": "en", "duplex": true, "pages": 30, "deadline": 700}
+        ]
+      }
+    ]
+  },
+  "expected_generation": 1
+}

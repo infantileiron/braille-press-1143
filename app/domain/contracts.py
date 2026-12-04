@@ -42,4 +42,7 @@ COMMANDS = {
     "commit_proof": "为指定承印商锁定实际页数，按已有排队重算出样。",
     "release_proof": "释放本班可撤销工单，保留其他承诺排队顺位。",
     "record_delivery_metric": "从整批复盘汇总更新承印商的履约比例。",
+    "plan_batch": "整批分单：多张清样一起排产，每张不拆印，先保按时出样张数，再尽量少换承印商。",
+    "confirm_batch": "确认分单：原分单仍能按期交则整批锁量，否则一页不锁，重试同一方案不重复扣页。",
 }
+VIEWER_COMMANDS = ("plan_batch",)

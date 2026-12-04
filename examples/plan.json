@@ -1,0 +1,11 @@
+{
+  "command": "plan_batch",
+  "payload": {
+    "minute": 540,
+    "sheets": [
+      {"ticket": "PRF-21", "language": "zh", "duplex": true, "pages": 30, "deadline": 675},
+      {"ticket": "PRF-22", "language": "en", "duplex": true, "pages": 30, "deadline": 700}
+    ]
+  },
+  "expected_generation": 1
+}

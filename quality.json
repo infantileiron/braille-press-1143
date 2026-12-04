@@ -101,6 +101,7 @@
       "paths": [
         "app/service.py",
         "app/search.py",
+        "app/domain/batch.py",
         "app/domain/capacity.py",
         "app/domain/contracts.py",
         "app/domain/engine.py",
@@ -113,7 +114,16 @@
         "tests/test_domain.py::ProofTests.test_second_job_waits_for_first_finish",
         "tests/test_domain.py::ProofTests.test_release_preserves_other_promises_and_respects_start",
         "tests/test_domain.py::ProofTests.test_deadline_and_capability_hard_filters_apply_to_commitments",
-        "tests/test_domain.py::ProofTests.test_delivery_update_and_malformed_options"
+        "tests/test_domain.py::ProofTests.test_delivery_update_and_malformed_options",
+        "tests/test_batch.py::BatchPlanTests.test_batch_plan_protects_single_option_sheet",
+        "tests/test_batch.py::BatchPlanTests.test_plan_maximizes_on_time_without_splitting",
+        "tests/test_batch.py::BatchPlanTests.test_replan_keeps_on_time_then_minimizes_switches",
+        "tests/test_batch.py::BatchPlanTests.test_plan_rejects_malformed_sheets",
+        "tests/test_batch.py::BatchConfirmTests.test_confirm_locks_whole_batch_or_nothing",
+        "tests/test_batch.py::BatchConfirmTests.test_confirm_rejects_conflicting_or_unknown_tickets",
+        "tests/test_batch.py::BatchConfirmTests.test_simultaneous_batches_lock_together_or_not_at_all",
+        "tests/test_batch.py::BatchConfirmTests.test_locked_pages_reduce_later_recommendations",
+        "tests/test_batch.py::BatchServiceTests.test_plan_confirm_and_retry_flow"
       ]
     }
   ],
@@ -153,6 +163,14 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "逐张选头名挤掉只有一家能接的稿子",
+      "test": "tests/test_batch.py::BatchPlanTests.test_batch_plan_protects_single_option_sheet"
+    },
+    {
+      "risk": "整批确认部分锁量或重试同一方案重复扣页",
+      "test": "tests/test_batch.py::BatchConfirmTests.test_simultaneous_batches_lock_together_or_not_at_all"
     }
   ]
 }
